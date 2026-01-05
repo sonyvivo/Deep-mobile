@@ -1,0 +1,170 @@
+<!-- Hero Section -->
+<section class="relative bg-slate-900 text-white pt-16 pb-24 md:pt-24 md:pb-32 overflow-hidden">
+    <div
+        class="absolute inset-0 bg-[radial-gradient(#3b82f6_1px,transparent_1px)] [background-size:20px_20px] opacity-10">
+    </div>
+    <div class="absolute -right-20 -bottom-20 w-96 h-96 bg-blue-600 rounded-full blur-3xl opacity-20"></div>
+
+    <div class="max-w-6xl mx-auto px-4 relative z-10 text-center">
+        <div
+            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-blue-300 text-sm font-medium mb-6">
+            <lucide-icon [img]="icons[data.heroIcon]" class="w-4 h-4"></lucide-icon> {{ data.subtitle }}
+        </div>
+        <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-6" [innerHTML]="data.title"></h1>
+        <p class="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto mb-8">{{ data.description }}</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="tel:+917405433726"
+                class="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 text-white px-8 py-3.5 font-bold hover:bg-blue-700 transition-all shadow-lg shadow-blue-900/50">
+                <lucide-icon [img]="icons.Phone" class="w-5 h-5"></lucide-icon> Call Now
+            </a>
+            <a href="#services"
+                class="inline-flex items-center justify-center gap-2 rounded-xl bg-white/10 text-white px-8 py-3.5 font-semibold hover:bg-white/20 transition-all backdrop-blur-sm">
+                View Services
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Services -->
+<section id="services" class="py-16 md:py-24">
+    <div class="max-w-6xl mx-auto px-4">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">{{ data.subtitle }} Solutions</h2>
+            <p class="text-slate-600 max-w-2xl mx-auto">We use high-quality OEM grade parts to ensure your device works
+                like new.</p>
+        </div>
+
+        <!-- Service Tabs -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-8">
+            @for (tab of data.tabs; track tab.id) {
+            <div (click)="setActiveTab(tab.id)"
+                [class]="'service-tab rounded-xl border p-4 text-center hover:border-blue-400 cursor-pointer transition-all ' + (activeTabId() === tab.id ? 'active border-blue-500 bg-blue-50' : 'border-slate-200')">
+                <div
+                    [class]="'mx-auto w-12 h-12 rounded-full flex items-center justify-center mb-2 ' + getTabBgClass(tab.color)">
+                    <lucide-icon [img]="icons[tab.icon]"
+                        [class]="'w-6 h-6 ' + getTabIconClass(tab.color)"></lucide-icon>
+                </div>
+                <span class="text-sm font-bold block">{{ tab.title }}</span>
+            </div>
+            }
+        </div>
+
+        <!-- Dynamic Content -->
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 md:p-10 shadow-sm animate-in fade-in duration-300">
+            <div class="grid md:grid-cols-2 gap-10 items-center">
+                <div>
+                    <span
+                        [class]="'font-bold text-sm uppercase tracking-wider mb-2 block ' + getAccentClass(activeTab().color)">{{
+                        activeTab().subtitle }}</span>
+                    <h3 class="text-2xl md:text-3xl font-bold text-slate-900 mb-4">{{ activeTab().title }}</h3>
+                    <p class="text-slate-600 mb-6 leading-relaxed">{{ activeTab().description }}</p>
+
+                    <ul class="space-y-3 mb-8">
+                        @for (feature of activeTab().features; track feature) {
+                        <li class="flex items-center gap-3 text-slate-700">
+                            <lucide-icon [img]="icons.CheckCircle2"
+                                [class]="'w-5 h-5 ' + getCheckIconClass(activeTab().color)"></lucide-icon>
+                            <span>{{ feature }}</span>
+                        </li>
+                        }
+                    </ul>
+
+                    <div class="bg-slate-50 rounded-xl p-4 mb-6 border border-slate-100">
+                        <h4 class="font-bold text-slate-900 text-sm mb-3">Estimated Pricing</h4>
+                        <div class="grid grid-cols-2 gap-4">
+                            @for (price of activeTab().pricing; track price.model) {
+                            <div>
+                                <p class="text-xs text-slate-500">{{ price.model }}</p>
+                                <p class="font-bold text-slate-900">{{ price.price }}</p>
+                            </div>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <a routerLink="/booking"
+                            class="inline-flex items-center gap-2 rounded-xl bg-blue-600 text-white px-6 py-3 font-bold hover:bg-blue-700 transition-colors">
+                            Book Repair
+                        </a>
+                        <a [href]="getWhatsAppLink(activeTab().title)" target="_blank"
+                            class="inline-flex items-center gap-2 rounded-xl border border-slate-300 text-slate-700 px-6 py-3 font-semibold hover:bg-slate-50 transition-colors">
+                            Get Price
+                        </a>
+                    </div>
+                </div>
+                <div class="relative group">
+                    <div
+                        [class]="'absolute inset-0 rounded-2xl rotate-2 opacity-10 transition-transform group-hover:rotate-1 ' + getTabBgClass(activeTab().color)">
+                    </div>
+                    <img [src]="activeTab().image" [alt]="activeTab().title"
+                        class="rounded-2xl shadow-lg relative z-10 w-full object-cover h-64 md:h-96">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Supported Models -->
+<section class="py-20 bg-slate-100">
+    <div class="max-w-6xl mx-auto px-4">
+        <div class="text-center mb-14">
+            <h2 class="text-2xl font-bold text-slate-900 mb-4">Supported Models</h2>
+            <p class="text-slate-500 max-w-2xl mx-auto">We service almost every brand model launched in the last decade,
+                including the newest releases.</p>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+            @for (model of data.supportedModels; track model) {
+            <div class="bg-white rounded-2xl p-4 text-center border border-slate-200 hover:shadow-md transition-shadow">
+                <h3 class="font-bold text-slate-900">{{ model }}</h3>
+                <p class="text-xs text-slate-500">All Models</p>
+            </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Contact CTA -->
+<section class="py-16 bg-slate-900 text-white relative overflow-hidden">
+    <div
+        class="absolute inset-0 bg-[radial-gradient(#1e3a8a_1px,transparent_1px)] [background-size:20px_20px] opacity-20">
+    </div>
+
+    <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Need Urgent {{ data.subtitle }}?</h2>
+        <p class="text-slate-400 mb-8 max-w-xl mx-auto">Don't live with a broken device. Visit our store in Gunjan, Vapi
+            for a quick fix.</p>
+
+        <div class="bg-slate-800/50 rounded-2xl p-8 border border-slate-700 backdrop-blur-sm">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="flex flex-col items-center">
+                    <div class="w-10 h-10 bg-slate-700 rounded-full flex items-center justify-center mb-3">
+                        <lucide-icon [img]="icons.MapPin" class="w-5 h-5 text-blue-400"></lucide-icon>
+                    </div>
+                    <h3 class="font-semibold mb-1">Visit Us</h3>
+                    <p class="text-sm text-slate-400">Shop 27, Nagarseth Chamber, Gunjan, Vapi</p>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="w-10 h-10 bg-slate-700 rounded-full flex items-center justify-center mb-3">
+                        <lucide-icon [img]="icons.Phone" class="w-5 h-5 text-green-400"></lucide-icon>
+                    </div>
+                    <h3 class="font-semibold mb-1">Call Us</h3>
+                    <p class="text-sm text-slate-400"><a href="tel:+917405433726" class="hover:text-white">+91
+                            7405433726</a></p>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="w-10 h-10 bg-slate-700 rounded-full flex items-center justify-center mb-3">
+                        <lucide-icon [img]="icons.Clock" class="w-5 h-5 text-orange-400"></lucide-icon>
+                    </div>
+                    <h3 class="font-semibold mb-1">Hours</h3>
+                    <p class="text-sm text-slate-400">Mon-Sat: 9AM - 7PM</p>
+                </div>
+            </div>
+            <div class="mt-8 pt-8 border-t border-slate-700">
+                <a routerLink="/booking"
+                    class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-xl font-bold transition-colors">
+                    <lucide-icon [img]="icons.CalendarCheck" class="w-5 h-5"></lucide-icon> Book Appointment Now
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
